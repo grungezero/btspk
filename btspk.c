@@ -329,7 +329,7 @@ enum chan_state {
 #define STREAM_FRAMES_DEFAULT	2
 #define STREAM_BUFFER_MS	30
 #define STREAM_BLOCK_MS		5
-#define STREAM_NICE		-15
+#define STREAM_NICE		-5
 #define STREAM_FLUSH_MS		100
 
 #define BTSPK_VERSION		"0.1"
