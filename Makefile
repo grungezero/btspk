@@ -1,5 +1,5 @@
 
-NOMAN=1
+NOMAN=	yes
 
 PROG=	btspk
 SRCS=	main.c state.c util.c usb.c hci_l2cap.c intel.c avdtp.c audio.c
