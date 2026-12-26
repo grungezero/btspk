@@ -1,6 +1,6 @@
 # btspk
 
-Play whatever sndio is playing on a Bluetooth speaker, from OpenBSD.
+Play whatever sndio is playing on a Bluetooth device, from OpenBSD.
 
 `btspk` is a small A2DP *source*. It talks raw HCI to the Bluetooth
 controller of an Intel wireless card through `ugen(4)`, implements just enough
