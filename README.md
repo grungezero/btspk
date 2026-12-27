@@ -29,7 +29,9 @@ support all the Intel wireless devices handled by `iwm(4)`. See
 
 - OpenBSD, with the controller attached as `ugen(4)`.
 - An Intel Bluetooth controller (vendor ID `0x8087`), the Bluetooth half of
-  an `iwm(4)` wireless card. `btspk` refuses other vendors.
+  an `iwm(4)` wireless card. Today that means the legacy ROM generation:
+  the 7260 and the 7265 (hardware variants `0x07` and `0x08`). `btspk`
+  refuses other vendors, and names the problem for newer variants.
 - The Intel firmware patch file for your controller, for example
   `ibt-hw-37.7.10-fw-1.80.2.3.d.bseq` (from linux-firmware). Run `info` to
   see the name your controller wants.
@@ -233,7 +235,7 @@ condition variable) and the ACL receive buffer (mutex).
 
 ### 3. Intel firmware (`intel.c`)
 
-This flow is for Intel's ROM-based controllers, the 7260 among them: they run
+This flow is for Intel's ROM-based controllers, the 7260 and 7265 among them: they run
 from ROM until patched, and the patch lives in RAM. The sequence follows
 Linux's `btintel.c`.
 
@@ -426,6 +428,7 @@ exchanges that must finish to leave the controller in a sane state.
 
 | Symptom | Likely cause and what to do |
 |---|---|
+| `needs the bootloader firmware flow, which is not supported yet` | The controller is an 8260, 8265, 9260 or 9560. Only the 7260 and 7265 are handled. |
 | `not an Intel Bluetooth controller` | Wrong `-u` unit. Check `dmesg` for the `ugen` the controller is on. |
 | `info` works, `play` says to hold the pairing button | Stored key missing or rejected. Put the speaker in pairing mode and retry. |
 | `patch activation failed; still unpatched ROM` | The controller did not accept the patch. Check the file matches `info`; power-cycle the machine and retry. |

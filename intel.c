@@ -31,9 +31,23 @@ intel_read_version(uint8_t *v)
 	if ((st = hci_cmd_wait(INTEL_CMD_READ_VERSION, NULL, 0)))
 		errx(1, "intel read version failed (status 0x%02x)", st);
 	if (command_reply_len != INTEL_VER_LEN ||
-	    command_reply[INTEL_VER_PLATFORM] != INTEL_PLATFORM ||
-	    command_reply[INTEL_VER_VARIANT] != INTEL_VARIANT_7260)
-		errx(1, "this Intel controller is not a 7260");
+	    command_reply[INTEL_VER_PLATFORM] != INTEL_PLATFORM)
+		errx(1, "unexpected reply to the Intel version request");
+	switch (command_reply[INTEL_VER_VARIANT]) {
+	case INTEL_VARIANT_WP:		/* legacy ROM: 7260 */
+	case INTEL_VARIANT_STP:		/* legacy ROM: 7265 */
+		break;
+	case 0x0b:			/* 8260 */
+	case 0x0c:			/* 8265 */
+	case 0x11:			/* 9560 */
+	case 0x12:			/* 9260 */
+		errx(1, "Intel hardware variant 0x%02x needs the bootloader "
+		    "firmware flow, which is not supported yet",
+		    command_reply[INTEL_VER_VARIANT]);
+	default:
+		errx(1, "unsupported Intel hardware variant 0x%02x",
+		    command_reply[INTEL_VER_VARIANT]);
+	}
 	memcpy(v, command_reply, INTEL_VER_LEN);
 }
 

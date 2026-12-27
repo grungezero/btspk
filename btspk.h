@@ -5,8 +5,8 @@
  * btspk - play audio from sndio on a Bluetooth A2DP device.
  *
  * Uses HCI over ugen(4), implements L2CAP and AVDTP, and encodes audio
- * with libsbc.  This port is for the Intel Wireless-AC 7260, a ROM controller
- * that takes a .bseq patch; the sequence follows Linux btintel.c.
+ * with libsbc.  It handles the Intel legacy ROM controllers (7260, 7265)
+ * that take a .bseq patch; the sequence follows Linux btintel.c.
  *
  * btspk [-qv] [-f patch.bseq] [-u unit] info | reset | scan | upload
  * btspk [-qv] [-F ms] [-b ms] [-d device] [-f patch.bseq] [-n frames]
@@ -246,7 +246,7 @@ enum chan_state {
 #define ACL_QUEUE_LEN		64	/* fits largest PDU at any MTU */
 #define ACL_DEFERRED_LEN	64	/* PDUs made while pumping events */
 
-/* Intel 7260 (legacy ROM) patch interface. */
+/* Intel legacy ROM (7260, 7265) patch interface. */
 #define INTEL_CMD_READ_VERSION	HCI_OPCODE(HCI_OGF_VENDOR, 0x0005)
 #define INTEL_CMD_MFG_MODE	HCI_OPCODE(HCI_OGF_VENDOR, 0x0011)
 #define INTEL_CMD_PATCH_DATA	HCI_OPCODE(HCI_OGF_VENDOR, 0x008e)
@@ -257,7 +257,8 @@ enum chan_state {
 #define INTEL_VER_VARIANT	2
 #define INTEL_VER_PATCH_NUM	9
 #define INTEL_PLATFORM		0x37
-#define INTEL_VARIANT_7260	0x07
+#define INTEL_VARIANT_WP	0x07	/* 7260 */
+#define INTEL_VARIANT_STP	0x08	/* 7265 */
 
 #define INTEL_MFG_ON		0x01
 #define INTEL_MFG_OFF		0x00
