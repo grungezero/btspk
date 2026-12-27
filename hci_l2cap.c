@@ -1220,7 +1220,7 @@ hci_init(void)
 	    "controller refused Secure Simple Pairing; "
 	    "refusing to continue in insecure mode");
 
-	/* The 7260 may predate Secure Connections; SSP is still required. */
+	/* Older controllers may lack Secure Connections; SSP is required. */
 	p[0] = 1;
 	st = hci_cmd_wait(HCI_CMD_WRITE_SECURE_CONNECTIONS, p, 1);
 	if (st == HCI_STATUS_UNKNOWN_CMD || st == HCI_STATUS_UNSUPPORTED)
